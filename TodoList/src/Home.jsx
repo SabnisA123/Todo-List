@@ -9,62 +9,72 @@ export const Home = () => {
   const [todos, setTodos] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3001/get")
-      .then((result) => {
-        setTodos(result.data.data);
-      })
-      .catch((err) => console.log(err));
+    axios.get("http://localhost:3001/get")
+      .then((res) => setTodos(res.data.data || []))
+      .catch(console.error);
   }, []);
 
   const handleEdit = (id) => {
-    axios
-      .put("http://localhost:3001/update/" + id)
-      .then((result) => {
-        console.log(result);
-        location.reload();
-      })
-      .catch((err) => console.log(err));
+    axios.put("http://localhost:3001/update/" + id)
+      .then(() => setTodos((prev) =>
+        prev.map(t => t._id === id ? { ...t, done: !t.done } : t)
+      ))
+      .catch(console.error);
   };
 
   const handleDelete = (id) => {
-    axios
-      .delete("http://localhost:3001/delete/" + id)
-      .then((result) => {
-        console.log(result);
-        location.reload();
-      })
-      .catch((err) => console.log(err));
+    axios.delete("http://localhost:3001/delete/" + id)
+      .then(() => setTodos((prev) => prev.filter(t => t._id !== id)))
+      .catch(console.error);
   };
+
   return (
-    <>
-      <h1 className="title">Todo List</h1>
-      <Create />
-      {todos.length === 0 ? (
-        <div>
-          <h2>No records</h2>
+    <div className="app">
+      <div className="card">
+        <div className="card-header">
+          <h1 className="title">Todo List</h1>
+          <p className="subtitle">Organize your day with focus.</p>
         </div>
-      ) : (
-        todos.map((todo) => (
-          <div className="task-list">
-            {todo.done === true ? (
-              <FaRegCircleDot />
-            ) : (
-              <FaCircle
-                onClick={() => {
-                  handleEdit(todo._id);
-                }}
-              />
-            )}
-            {todo.task}
-            <RiDeleteBin6Fill
-              onClick={() => {
-                handleDelete(todo._id);
-              }}
-            />
-          </div>
-        ))
-      )}
-    </>
+
+        <div className="controls">
+          <Create onAdded={(newItem) => setTodos((prev) => [newItem, ...prev])} />
+        </div>
+
+        <div className="list">
+          {todos.length === 0 ? (
+            <div className="empty">No records</div>
+          ) : (
+            todos.map((todo) => (
+              <div className="task-list" key={todo._id}>
+                <span
+                  className="task-toggle"
+                  title={todo.done ? "Mark as pending" : "Mark as done"}
+                  onClick={() => handleEdit(todo._id)}
+                >
+                  {todo.done ? <FaRegCircleDot /> : <FaCircle />}
+                </span>
+
+                <span className={`task-text ${todo.done ? "muted" : ""}`}>
+                  {todo.task}
+                </span>
+
+                <span
+                  className="task-delete"
+                  title="Delete task"
+                  onClick={() => handleDelete(todo._id)}
+                >
+                  <RiDeleteBin6Fill />
+                </span>
+              </div>
+            ))
+          )}
+        </div>
+
+        <div className="card-footer">
+          <span>Stay consistent.</span>
+          <span className="badge">{todos.filter(t => !t.done).length} pending</span>
+        </div>
+      </div>
+    </div>
   );
 };

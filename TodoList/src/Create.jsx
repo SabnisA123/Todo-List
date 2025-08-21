@@ -12,7 +12,7 @@ export const Create = () => {
       .catch((err) => console.log(err));
   };
   return (
-    <div className="">
+    <>
       <input
         type="text"
         placeholder="Enter Task..."
@@ -22,6 +22,6 @@ export const Create = () => {
       <button type="button" className="form-button" onClick={handleAdd}>
         Add
       </button>
-    </div>
+    </>
   );
 };

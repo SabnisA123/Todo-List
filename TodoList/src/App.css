@@ -1,4 +1,4 @@
-body {
+/* body {
   background-color: #0f172a;
 }
 .home {
@@ -42,4 +42,189 @@ body {
 }
 .title {
   color: white;
+} */
+/* ===== Base / Theme ===== */
+:root{
+  --bg: #0e0f14;
+  --card: #141622;
+  --muted: #8b90a7;
+  --text: #e8ecff;
+  --accent: #6ea8fe;
+  --accent-2: #22d3ee;
+  --danger: #ff6b6b;
+  --ring: rgba(110,168,254,0.3);
+  --success: #34d399;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+*{ box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background:
+    radial-gradient(1200px 1200px at -10% -10%, rgba(34,211,238,0.18), transparent 40%),
+    radial-gradient(1000px 800px at 110% 10%, rgba(110,168,254,0.15), transparent 45%),
+    var(--bg);
+}
+
+/* ===== App Shell ===== */
+.app{
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.card{
+  width: 100%;
+  max-width: 720px;
+  background: linear-gradient(180deg, rgba(20,22,34,0.95), rgba(20,22,34,0.85));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-header{
+  padding: 24px 24px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+}
+
+.title{
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.3px;
+}
+
+.subtitle{
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== Input Row ===== */
+.controls{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 16px 24px 20px;
+  border-bottom: 1px dashed rgba(255,255,255,0.07);
+}
+
+.form-input{
+  width: 100%;
+  padding: 14px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.form-input::placeholder{ color: #a2a8c3; }
+.form-input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px var(--ring);
+  background: rgba(255,255,255,0.06);
+}
+
+.form-button{
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0b1020;
+  font-weight: 700;
+  letter-spacing: .2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .06s ease, filter .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 20px rgba(110,168,254,0.25);
+  height: 46px;
+}
+.form-button:hover{ filter: brightness(1.05); }
+.form-button:active{ transform: translateY(1px) scale(.99); }
+
+/* ===== Task List ===== */
+.list{
+  padding: 8px 8px 16px;
+}
+
+.task-list{
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 12px 14px;
+  margin: 10px 16px;
+  border-radius: 14px;
+  transition: background .2s, border-color .2s, transform .06s ease;
+}
+.task-list:hover{
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+
+/* left status dot / checkbox icon */
+.task-toggle{
+  font-size: 20px;
+  cursor: pointer;
+  opacity: .95;
+  transition: transform .06s ease;
+}
+.task-toggle:active{ transform: scale(.95); }
+
+/* the text */
+.task-text{
+  font-size: 16px;
+  line-height: 1.35;
+}
+.task-text.muted{ color: var(--muted); text-decoration: line-through; }
+
+/* delete icon */
+.task-delete{
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--danger);
+  opacity: .9;
+  transition: transform .06s ease, filter .2s ease;
+}
+.task-delete:hover{ filter: brightness(1.1); }
+.task-delete:active{ transform: scale(.95); }
+
+/* empty state */
+.empty{
+  display: grid;
+  place-items: center;
+  padding: 40px 24px 56px;
+  color: var(--muted);
+}
+
+/* footer */
+.card-footer{
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* small helpers */
+.badge{
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(110,168,254,0.15);
+  color: var(--text);
+  font-size: 12px;
+  border: 1px solid rgba(110,168,254,0.35);
 }
